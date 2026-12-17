@@ -1,6 +1,6 @@
 // Monsoon River: a paper-boat portfolio. Everything here is procedural, with no 3D model files.
 import * as THREE from "three";
-import { STOPS, PROJECTS, LINKS } from "./content.js";
+import { STOPS, PROJECTS, LINKS, FACTS, CATS } from "./content.js";
 
 const $ = s => document.querySelector(s);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -269,6 +269,22 @@ const BUILD = {
     beam.geometry.translate(0, -20, 0); beam.rotation.z = Math.PI / 2; const piv = new THREE.Group(); piv.add(beam); piv.position.y = 14.1; g.add(piv);
     anim.push(t => { piv.rotation.y = t * 0.8; });
   },
+  stage(g) {
+    // open-air stage with curtains, string lights, a twirling dancer and an amphitheatre
+    const deck = box(9, 1, 6, 0x8a5a3a); deck.position.set(0, 0.5, -2); g.add(deck);
+    const back = box(9, 5, 0.4, 0x5b2a5e); back.position.set(0, 3.5, -4.8); g.add(back);
+    for (const x of [-4.2, 4.2]) { const p = cyl(0.25, 0.25, 6, 6, 0x6a4a35); p.position.set(x, 3, -1); g.add(p); const cur = box(1.6, 4.6, 0.2, 0xc4314b); cur.position.set(x * 0.86, 3.4, -1.2); g.add(cur); }
+    const top = box(9.4, 0.8, 0.5, 0xc4314b); top.position.set(0, 5.9, -1.1); g.add(top);
+    for (let r = 0; r < 3; r++) { const row = box(10 + r * 2, 0.5, 1.2, 0xd9b48a); row.position.set(0, 0.25 + r * 0.5, 3 + r * 1.3); g.add(row); }
+    const bulbs = [];
+    for (let i = 0; i < 13; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 4), M(0xffe28a, { emissive: 0xffc23d, emissiveIntensity: 2.4 })); b.position.set(-6 + i, 7.2 - Math.sin((i / 12) * Math.PI) * 1.1, 0.6); g.add(b); bulbs.push(b); }
+    anim.push(t => bulbs.forEach((b, i) => { b.material.emissiveIntensity = 1.2 + Math.max(0, Math.sin(t * 3 - i * 0.7)) * 2.5; }));
+    const dancer = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.8, 7), M(0xff8a3d)); body.position.y = 0.9; body.castShadow = true;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), M(0x8a5a3a)); head.position.y = 2.1;
+    dancer.add(body, head); dancer.position.set(0, 1, -2); g.add(dancer);
+    anim.push(t => { dancer.rotation.y = t * 2; dancer.position.y = 1 + Math.abs(Math.sin(t * 3)) * 0.35; });
+  },
   post(g) {
     const h = box(5, 3.6, 4, 0xf0d9a8); h.position.y = 1.8; g.add(h);
     const r = gable(5.8, 4.6, 2, 0xc4553a); r.position.y = 3.6; g.add(r);
@@ -301,7 +317,7 @@ function makeLantern(col = 0xff8a3d) {
 }
 const MKT = STOPS.findIndex(s => s.id === "market");
 const projLanterns = PROJECTS.map((p, i) => {
-  const s = STOPS[MKT].t + (i - (PROJECTS.length - 1) / 2) * 0.0042;
+  const s = STOPS[MKT].t + (i - (PROJECTS.length - 1) / 2) * 0.0036;
   const f = riverFrame(s, (i % 2 ? 1 : -1) * (1.5 + (i % 3)));
   const L = makeLantern(i % 3 === 0 ? 0xff6a3d : 0xff9a3d);
   L.position.set(f.p.x, 4 + (i % 4) * 1.4, f.p.z);
@@ -337,18 +353,6 @@ const boatGlow = glowSprite(2.6); boatGlow.position.copy(boatLamp.position);
 boat.add(hull, boatLamp, boatGlow); scene.add(boat);
 
 /* ---------------- lotuses (collectibles) ---------------- */
-const FACTS = [
-  "First Rank, Academic Excellence 2024–25 at Amrita.",
-  "Her dementia-from-speech research went to AAIC 2026 in London.",
-  "She built OCR for Dogri, a language with very little training data.",
-  "She recovered a hidden curve from 1,500 unordered points with ~0.00001 error.",
-  "Vice Captain of the AI team that won Overall Champions 2025–26.",
-  "Auralize turns your sentences into music.",
-  "She defends LLM agents from prompt injection with cryptographic signatures.",
-  "She led NSDC AVV-B as Vice President.",
-  "She built a computer from logic gates up (Nand2Tetris).",
-  "This whole valley is generated in your browser. There are zero 3D model files.",
-];
 const petalG = new THREE.SphereGeometry(0.5, 5, 3); petalG.scale(0.5, 0.35, 1); petalG.translate(0, 0.15, 0.45);
 const lotuses = FACTS.map((fact, i) => {
   const s = 0.08 + i * 0.092 + (i % 2 ? 0.02 : -0.01);
@@ -427,7 +431,7 @@ const labelEls = STOPS.map((st, i) => {
   const el = document.createElement("div"); el.className = "lbl"; el.innerHTML = `<span>${st.icon}</span>${st.name}`;
   $("#labels").appendChild(el); return el;
 });
-const LABEL_H = { ghat: 10, banyan: 14, mill: 10, tower: 17, market: 6, workshop: 12, lighthouse: 18, post: 9 };
+const LABEL_H = { ghat: 10, banyan: 14, mill: 10, tower: 17, market: 6, workshop: 12, lighthouse: 18, stage: 9, post: 9 };
 
 /* ---------------- sound ---------------- */
 const Sound = {
@@ -482,17 +486,20 @@ function openPanel(i) {
   Sound.notes([PENTA[i % 8], PENTA[(i + 2) % 8]], 0.14, 0.12);
 }
 function closePanel() { state.panel = -1; panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); document.body.classList.remove("panel-open"); }
+let projCat = "All";
 function renderProjects(sel = -1) {
-  const list = $("#plist"), det = $("#pdetail"); if (!list) return;
-  list.innerHTML = PROJECTS.map((p, i) => `<button data-i="${i}" class="${i === sel ? "on" : ""}">🏮 ${p.n}</button>`).join("");
+  const list = $("#plist"), det = $("#pdetail"), cats = $("#cats"); if (!list) return;
+  cats.innerHTML = CATS.map(c => `<button class="${c === projCat ? "on" : ""}" data-c="${c}">${c} <small>${c === "All" ? PROJECTS.length : PROJECTS.filter(p => p.cat === c).length}</small></button>`).join("");
+  cats.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { projCat = b.dataset.c; renderProjects(sel); }));
+  list.innerHTML = PROJECTS.map((p, i) => (projCat === "All" || p.cat === projCat) ? `<button data-i="${i}" class="${i === sel ? "on" : ""}">🏮 ${p.n}</button>` : "").join("");
   list.querySelectorAll("button").forEach(b => b.addEventListener("click", () => selectProject(+b.dataset.i)));
   if (sel >= 0) {
     const p = PROJECTS[sel];
-    det.innerHTML = `<span class="tag">${p.tag}</span><b>${p.n}</b><p>${p.d}</p>${p.repo ? `<a href="${LINKS.github + p.repo}" target="_blank" rel="noopener">Code ↗</a>` : ""}${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">Live ↗</a>` : ""}`;
+    det.innerHTML = `<span class="tag">${p.cat} · ${p.date}</span><b>${p.n}</b><p>${p.d}</p><span class="chips">${p.stack.map(x => `<i>${x}</i>`).join("")}</span><p>${p.repo ? `<a href="${LINKS.github + p.repo}" target="_blank" rel="noopener">Code ↗</a>` : ""}${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">Live ↗</a>` : ""}</p>`;
   }
 }
 let selProj = -1;
-function selectProject(i) { selProj = i; renderProjects(i); Sound.notes([PENTA[i % 8] * 2], 0, 0.1); }
+function selectProject(i) { if (projCat !== "All" && PROJECTS[i].cat !== projCat) projCat = "All"; selProj = i; renderProjects(i); Sound.notes([PENTA[i % 8] * 2], 0, 0.1); }
 
 $("#closePanel").addEventListener("click", closePanel);
 $("#onwardBtn").addEventListener("click", () => travelTo(state.panel < STOPS.length - 1 ? state.panel + 1 : 0));
@@ -512,7 +519,7 @@ function buildQuick() {
   if ($("#quickBody").childElementCount) return;
   const secs = STOPS.map(st => {
     let h = st.html.replace(/<button[^>]*id="wishBtn"[^]*?<\/button><p[^>]*id="wishMsg"><\/p>/, "");
-    if (st.id === "market") h = `<div class="qproj">${PROJECTS.map(p => `<div><b>${p.n}</b> <span class="muted">· ${p.tag}</span><p>${p.d} ${p.repo ? `<a href="${LINKS.github + p.repo}" target="_blank" rel="noopener">code</a>` : ""}${p.live ? ` · <a href="${p.live}" target="_blank" rel="noopener">live</a>` : ""}</p></div>`).join("")}</div>`;
+    if (st.id === "market") h = `<div class="qproj">${PROJECTS.map(p => `<div><b>${p.n}</b> <span class="muted">· ${p.cat} · ${p.date}</span><p>${p.d} <span class="muted">[${p.stack.join(", ")}]</span>${p.repo ? `<a href="${LINKS.github + p.repo}" target="_blank" rel="noopener">code</a>` : ""}${p.live ? ` · <a href="${p.live}" target="_blank" rel="noopener">live</a>` : ""}</p></div>`).join("")}</div>`;
     return `<section><h2>${st.icon} ${st.name}</h2>${h}</section>`;
   }).join("");
   $("#quickBody").innerHTML = `<p class="kicker">The 30-second version</p><h1>Hima Varshini</h1>${secs}`;
