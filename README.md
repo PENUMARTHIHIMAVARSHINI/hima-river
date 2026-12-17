@@ -1,23 +1,31 @@
-# hima.ipynb
+# ⛵ Monsoon River
 
-**A portfolio you run like a notebook.** Penumarthi Hima Varshini, AI & Data Engineer.
+**Sail a paper boat through my portfolio.** Penumarthi Hima Varshini, AI & Data Engineer.
 
-Each section is a notebook cell. Cells execute as you scroll, with execution counts, a kernel status light and a tqdm-style progress bar. What comes out:
+A low-poly valley at dusk, generated in your browser. A paper boat floats down a river, and every dock along the way is part of my story:
 
-| Cell | Output |
+| Dock | What's there |
 |---|---|
-| `me.summary()` | profile, rendered as a key/value table |
-| `history.plot(kind="loss_curve")` | milestones drawn as a falling training-loss curve; click a point to see that epoch |
-| `emb.scatter()` | every project as a point in a 2D "embedding", clustered by domain |
-| `me.papers` | peer-reviewed research |
-| `attention(query, keys)` | tech stack as attention: pick a domain and see which tools light up |
-| `rag.ask()` | a tiny **TF-IDF retriever** that answers questions about me, in the browser, with no API |
-| `me.contact()` | email, LinkedIn, GitHub, résumé |
+| 🪔 Home Ghat | river steps lit with diyas, plus the intro |
+| 🌳 The Banyan | about me (there's a swing) |
+| ⚙️ Data Mill | a water wheel pumping glowing data cubes: Fidelity and NSDC |
+| 📡 Listening Tower | a radio dish over pulsing waveforms: my speech research |
+| 🏮 Lantern Market | each floating lantern is a project; tap one |
+| 🛠️ The Workshop | my toolkit |
+| 🗼 Lighthouse | awards and leadership |
+| ✉️ Post Office | contact, and release your own wish lantern |
 
-**Controls:** `Run all` · `Restart` (clears outputs and resets counters) · `Shift+Enter` re-runs the focused cell · `Ctrl+Enter` runs all · light/dark toggle.
+## Things to find
+- **10 lotuses** float near the banks. Steer through them to collect fun facts, then see what happens when you find all 10.
+- ☔ **Monsoon mode** turns on rain, a moodier sky and rain sounds.
+- 🔊 **Sound**: ambient water and pentatonic chimes, all synthesized live with Web Audio.
+- Click the paper boat. Watch for jumping fish.
 
-## Stack
-Plain HTML, CSS and JavaScript. No framework and no build step, so any static host works. Deployed on Vercel.
+## Controls
+`W/S` or `↑/↓` sail · `A/D` or `←/→` steer · scroll to glide · drag to look around · on phones, drag up to sail and sideways to steer · `Esc` closes the panel · **Quick read** shows everything on one page.
+
+## Built with
+[three.js](https://threejs.org) and plain JS. There are no 3D model files: the terrain, trees, landmarks, water, boat and sounds are all made in code. Edit `content.js` to change any text.
 
 ```bash
 npx serve .   # local preview
