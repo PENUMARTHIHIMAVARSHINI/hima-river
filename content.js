@@ -68,7 +68,7 @@ export const STOPS = [
     html: `<p class="kicker">Where the river starts</p>
       <h3>Penumarthi Hima Varshini</h3>
       <p class="lead">AI &amp; Data Engineer from Bengaluru. I build systems where data, models and people meet, and I like taking an idea from a research notebook all the way to something you can deploy.</p>
-      <div class="stats"><div><b>9.34</b><span>CGPA, B.Tech AI</span></div><div><b>5</b><span>research papers</span></div><div><b>15+</b><span>projects</span></div><div><b>1</b><span>Fidelity internship</span></div></div>
+      <div class="stats"><div><b>7</b><span>published papers</span></div><div><b>1st</b><span>rank, academics 2024–25</span></div><div><b>15+</b><span>projects</span></div><div><b>1</b><span>Fidelity internship</span></div></div>
       <p>I'm drawn to problems where AI meets real lives: hearing early signs of dementia in someone's voice, teaching machines to read a language with almost no data, helping visually impaired people "see" through sound, or automating the slow, manual plumbing that keeps companies running.</p>
       <p class="muted">Float down the river: tap a glowing landmark, use the ribbon at the bottom, or steer with W A S D. Ten lotuses are hidden near the banks.</p>${links}` },
 
@@ -77,7 +77,7 @@ export const STOPS = [
       <h3>Roots in AI, branches everywhere</h3>
       <p>I'm a final-year <b>B.Tech student in Computer Science &amp; Engineering (Artificial Intelligence)</b> at Amrita Vishwa Vidyapeetham, Bengaluru. I'm self-driven and detail-oriented, with a strong base in machine learning, predictive modelling and data analysis, and I enjoy integrating complex systems into things people can actually use.</p>
       <ul class="now">
-        <li><span>🎓</span>Final year of B.Tech AI, CGPA 9.34/10</li>
+        <li><span>🎓</span>Final year of B.Tech CSE (AI) at Amrita, Bengaluru</li>
         <li><span>🔬</span>Researching speech-based health signals and historical script recognition</li>
         <li><span>🌱</span>Learning LLM workflows, pipeline orchestration and MLOps</li>
         <li><span>🤝</span>Open to AI Engineer and Data Engineer roles and research collaborations</li>
@@ -91,7 +91,7 @@ export const STOPS = [
       </div>
       <p class="kicker" style="margin-top:16px">Education</p>
       <div class="tl">
-        <div><span>2023 – now</span><b>B.Tech CSE (Artificial Intelligence)</b><p>Amrita Vishwa Vidyapeetham, Bengaluru · <b>CGPA 9.34/10</b> · First Rank, Academic Excellence 2024–25</p></div>
+        <div><span>2023 – now</span><b>B.Tech CSE (Artificial Intelligence)</b><p>Amrita Vishwa Vidyapeetham, Bengaluru · First Rank, Academic Excellence 2024–25</p></div>
         <div><span>2021 – 2023</span><b>Higher Secondary (CBSE)</b><p>Subha Niketan School, Kakinada · 87.6%</p></div>
         <div><span>2021</span><b>Secondary (CBSE)</b><p>Subha Niketan School, Kakinada · 94.8%</p></div>
       </div>` },
@@ -111,12 +111,16 @@ export const STOPS = [
   { id: "tower", name: "Listening Tower", icon: "📡", t: 0.375, side: -1, kind: "tower",
     html: `<p class="kicker">Research &amp; publications</p>
       <h3>I listen to signals for a living</h3>
-      <p class="muted">Five peer-reviewed works across speech, vision, NLP and graphs.</p>
-      <div class="paper"><b>Multimodal Prototypical Few-shot Learning for Dementia Detection From Speech Signal</b>${chips(["AAIC 2026 · London", "Poster", "Alzheimer's & Dementia (Q1)"])}</div>
-      <div class="paper"><b>Exploring OCR for the Low-Resource Dogri Language: A Deep Learning Approach Enabled by Comprehensive Dataset Creation and Systematic Evaluation</b><p>The first OCR dataset for Dogri, with attention-based CRNNs.</p>${chips(["International conference", "Dec 2025", "Peer reviewed"])}</div>
-      <div class="paper"><b>EchoVision: Real-Time Object Detection and Voice Assistance for the Visually Impaired</b>${chips(["ISACC 2025", "IEEE Xplore"])}</div>
-      <div class="paper"><b>Understanding Question Complexity with Transformer-Based Code Representations</b>${chips(["NMITCON 2025", "IEEE Xplore"])}</div>
-      <div class="paper"><b>Optimized Pathfinding for Urban Navigation in Dynamic Cityscapes with Graph-Based Frameworks</b>${chips(["ICIACS 2025", "Springer"])}</div>` },
+      <p class="muted">7 peer-reviewed papers (IEEE Xplore, Springer, Elsevier), plus a poster at AAIC 2026. Verified on Google Scholar, IEEE Xplore, Scopus and SpringerLink.</p>
+      <div class="paper"><b>Exploring OCR for the Low-Resource Dogri Language: A Deep Learning Approach Enabled by Comprehensive Dataset Creation and Systematic Evaluation</b><p>The first OCR dataset for Dogri, with attention-based CRNNs.</p>${chips(["Procedia Computer Science · Elsevier", "2026", "Open access"])}</div>
+      <div class="paper"><b>Enhancing Network Security: ARP Spoofing Detection and Mitigation Using Ettercap and SSH-Based Defenses</b>${chips(["Lecture Notes in Networks and Systems · Springer", "2026"])}</div>
+      <div class="paper"><b>Optimized Pathfinding for Urban Navigation in Dynamic Cityscapes with Graph-Based Frameworks</b>${chips(["Innovations and Advances in Cognitive Systems · Springer", "2026"])}</div>
+      <div class="paper"><b>EchoVision: Real-Time Object Detection and Voice Assistance for the Visually Impaired</b><p>First author.</p>${chips(["ISACC 2025", "IEEE Xplore"])}</div>
+      <div class="paper"><b>Understanding Question Complexity with Transformer-Based Code Representations</b><p>First author. Compares T5, BERT, CodeBERT and more for grading programming exercises.</p>${chips(["NMITCON 2025", "IEEE Xplore"])}</div>
+      <div class="paper"><b>Auralize: Text to Tune</b>${chips(["ESCI 2025", "IEEE Xplore"])}</div>
+      <div class="paper"><b>Hybrid Statistical and Deep Feature-Based Detection of Steganography in DCT and LSB Domains</b>${chips(["ICERECT 2025", "IEEE Xplore"])}</div>
+      <p class="kicker" style="margin-top:14px">Poster</p>
+      <div class="paper"><b>Multimodal Prototypical Few-shot Learning for Dementia Detection From Speech Signal</b>${chips(["AAIC 2026 · London", "Alzheimer's &amp; Dementia (Q1)"])}</div>` },
 
   { id: "market", name: "Lantern Market", icon: "🏮", t: 0.49, side: 1, kind: "market",
     html: `<p class="kicker">Projects</p>
@@ -145,7 +149,7 @@ export const STOPS = [
         <li><b>First Rank</b>, Academic Excellence 2024–25, Amrita Vishwa Vidyapeetham</li>
         <li><b>Overall Champions</b>, Inter-Department 2025–26, as Vice Captain of the AI department</li>
         <li><b>Poster accepted at AAIC 2026</b>, London: the Alzheimer's Association International Conference</li>
-        <li><b>3 papers in 2025</b> at IEEE and Springer venues</li>
+        <li><b>7 published papers</b> across IEEE, Springer and Elsevier venues (2025–26)</li>
       </ul>
       <p class="kicker" style="margin-top:16px">Certifications</p>
       <div class="certs">
@@ -178,7 +182,7 @@ export const STOPS = [
 ];
 
 export const FACTS = [
-  "CGPA 9.34, and First Rank in Academic Excellence 2024–25.",
+  "First Rank in Academic Excellence 2024–25 at Amrita.",
   "Her dementia-from-speech research was accepted at AAIC 2026 in London.",
   "She built the first-ever OCR dataset for the Dogri language.",
   "At Fidelity she turned a 2–3 day manual process into an automated workflow.",
@@ -186,6 +190,6 @@ export const FACTS = [
   "Vice Captain of the AI team that won Overall Champions 2025–26.",
   "She defends LLM agents from prompt injection with cryptographic signatures.",
   "She's an executive in the sports, drama AND yoga clubs.",
-  "She has 5 peer-reviewed papers across IEEE, Springer and AAIC.",
+  "She has 7 published papers across IEEE, Springer and Elsevier.",
   "This whole valley is generated in your browser. There are zero 3D model files.",
 ];

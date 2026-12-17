@@ -9,7 +9,7 @@ A low-poly valley at dusk, generated in your browser. A paper boat floats down a
 | 🪔 Home Ghat | river steps lit with diyas, plus the intro |
 | 🌳 The Banyan | about me (there's a swing) |
 | ⚙️ Data Mill | a water wheel pumping glowing data cubes: Fidelity and NSDC |
-| 📡 Listening Tower | a radio dish over pulsing waveforms: 5 publications |
+| 📡 Listening Tower | a radio dish over pulsing waveforms: 7 publications |
 | 🏮 Lantern Market | 15 projects as floating lanterns, filterable by domain |
 | 🛠️ The Workshop | my toolkit |
 | 🗼 Lighthouse | awards and 9 certifications |
