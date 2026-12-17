@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hima.ipynb · Penumarthi Hima Varshini</title>
+<meta name="description" content="Penumarthi Hima Varshini, AI & Data Engineer. A portfolio you run like a notebook.">
+<meta property="og:title" content="hima.ipynb · Penumarthi Hima Varshini">
+<meta property="og:description" content="AI & Data Engineer. Speech ML, NLP, data systems. A portfolio you run like a notebook.">
+<meta property="og:image" content="/assets/hima.jpg">
+<meta name="theme-color" content="#f4efe4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231c1a16'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ff5b23' text-anchor='middle'>[h]</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#nb">Skip to notebook</a>
+
+<header class="top">
+  <div class="file">
+    <span class="logo" aria-hidden="true">[h]</span>
+    <b>hima.ipynb</b>
+    <span class="saved">autosaved · Bengaluru, IN</span>
+  </div>
+  <nav class="tools" aria-label="Notebook controls">
+    <button id="runAll" class="tb" title="Run all cells (Ctrl+Enter)"><span aria-hidden="true">▶▶</span> Run all</button>
+    <button id="restart" class="tb" title="Restart kernel and clear outputs"><span aria-hidden="true">⟳</span> Restart</button>
+    <button id="theme" class="tb icon" aria-label="Toggle dark mode" title="Toggle theme"><span aria-hidden="true">◐</span></button>
+    <span class="kernel" aria-live="polite"><i id="kdot"></i><span id="kstate">hima-kernel · idle</span></span>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="toc" aria-label="Contents">
+    <p class="toc-h">Outline</p>
+    <ol>
+      <li><a href="#c-summary">summary()</a></li>
+      <li><a href="#c-timeline">timeline()</a></li>
+      <li><a href="#c-projects">projects.scatter()</a></li>
+      <li><a href="#c-papers">papers</a></li>
+      <li><a href="#c-stack">attention(stack)</a></li>
+      <li><a href="#c-ask">ask()</a></li>
+      <li><a href="#c-contact">contact()</a></li>
+    </ol>
+    <p class="toc-tip">Tip: focus a cell and press <kbd>Shift</kbd>+<kbd>Enter</kbd> to run it again.</p>
+  </aside>
+
+  <main id="nb" class="nb">
+
+    <!-- markdown title -->
+    <section class="cell md">
+      <div class="gut"></div>
+      <div class="body">
+        <p class="eyebrow">Notebook · last run <span id="today"></span></p>
+        <h1>Penumarthi <em>Hima Varshini</em></h1>
+        <p class="lede">AI &amp; Data Engineer. I take ideas from a research notebook to a system that ships. Most of my work is in speech and audio ML, NLP, and data engineering.</p>
+        <p class="hint">This page is a notebook. Cells run as you scroll. You can also hit <b>Run all</b> or ask it a question at <a href="#c-ask">cell 6</a>.</p>
+      </div>
+    </section>
+
+    <section class="cell code" id="c-summary" data-out="summary" tabindex="0" aria-label="Cell: summary">
+      <div class="gut"><span class="cnt">In [ ]:</span></div>
+      <div class="body">
+<pre class="src"><code>from hima import Engineer
+
+me = Engineer.load(city="bengaluru")
+me.summary()</code></pre>
+        <div class="out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cell md">
+      <div class="gut"></div>
+      <div class="body"><h2>Training history</h2><p>Plotted as a loss curve, because every milestone brought the error down a little.</p></div>
+    </section>
+
+    <section class="cell code" id="c-timeline" data-out="timeline" tabindex="0" aria-label="Cell: timeline">
+      <div class="gut"><span class="cnt">In [ ]:</span></div>
+      <div class="body">
+<pre class="src"><code>history = me.timeline()
+history.plot(kind="loss_curve", annotate=True)  # click a point</code></pre>
+        <div class="out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cell md">
+      <div class="gut"></div>
+      <div class="body"><h2>Projects, embedded</h2><p>Every repo projected into 2D. Neighbours share ideas, and the clusters fell out on their own (mostly).</p></div>
+    </section>
+
+    <section class="cell code" id="c-projects" data-out="projects" tabindex="0" aria-label="Cell: projects">
+      <div class="gut"><span class="cnt">In [ ]:</span></div>
+      <div class="body">
+<pre class="src"><code>emb = embed(me.repos, model="umap", seed=17)
+emb.scatter(color="domain", interactive=True)</code></pre>
+        <div class="out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cell code" id="c-papers" data-out="papers" tabindex="0" aria-label="Cell: papers">
+      <div class="gut"><span class="cnt">In [ ]:</span></div>
+      <div class="body">
+<pre class="src"><code>me.papers  # peer reviewed</code></pre>
+        <div class="out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cell md">
+      <div class="gut"></div>
+      <div class="body"><h2>Stack, with attention</h2><p>Hover or tap a domain (the query) to see which tools it attends to.</p></div>
+    </section>
+
+    <section class="cell code" id="c-stack" data-out="stack" tabindex="0" aria-label="Cell: stack">
+      <div class="gut"><span class="cnt">In [ ]:</span></div>
+      <div class="body">
+<pre class="src"><code>attention(query=me.domains, keys=me.stack).show()</code></pre>
+        <div class="out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cell md">
+      <div class="gut"></div>
+      <div class="body"><h2>Ask the notebook</h2><p>A tiny retrieval model over my own notes. It runs in your browser with TF-IDF and cosine similarity: no API, no LLM, nothing sent anywhere.</p></div>
+    </section>
+
+    <section class="cell code" id="c-ask" data-out="ask" tabindex="0" aria-label="Cell: ask">
+      <div class="gut"><span class="cnt">In [ ]:</span></div>
+      <div class="body">
+<pre class="src"><code>rag = Retriever(me.notes, k=3)
+rag.ask(input("question: "))</code></pre>
+        <div class="out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cell code" id="c-contact" data-out="contact" tabindex="0" aria-label="Cell: contact">
+      <div class="gut"><span class="cnt">In [ ]:</span></div>
+      <div class="body">
+<pre class="src"><code>me.contact()  # open to AI &amp; Data Engineer roles</code></pre>
+        <div class="out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cell md end">
+      <div class="gut"></div>
+      <div class="body">
+        <p class="sig">Build practical AI, ship with clarity, keep learning in public.</p>
+        <p class="foot">Hand-written HTML, CSS and JS, no framework. <a href="https://github.com/PENUMARTHIHIMAVARSHINI/hima-notebook">View source</a></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
